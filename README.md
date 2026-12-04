@@ -39,6 +39,19 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 - **Rapid activity:** 5 or more transactions on one account in a 10-minute window
 - **Multi-country:** card transactions in 2 or more merchant countries within one clock hour
 
+## Screenshots
+
+### Successful pipeline run
+![Successful run](Screenshots/portfolio%20success.png)
+
+### Failure test
+![Failed run](Screenshots/pipeline%20failure%20test%20graph.png)
+
+![Failure email](Screenshots/pipeline%20failure%20inbox%20message.jpeg)
+
+### Gold results
+![Gold results](Screenshots/gold_results.png)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
