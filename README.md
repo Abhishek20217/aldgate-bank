@@ -1,2 +1,45 @@
-# aldgate-bank
-Transaction monitoring and reconciliation pipeline on AWS using synthetic bank data
+
+# Aldgate Bank: Transaction Monitoring and Reconciliation
+
+A data pipeline on AWS for a fictional UK bank, using **synthetic data** for 1–7 November 2026.
+
+It checks whether transactions, ledger and card settlements agree, and flags unusual account activity.
+
+## Architecture
+
+```
+CSV files -> S3 -> Bronze -> Silver -> Gold
+             |      (AWS Glue PySpark, Apache Iceberg)
+          Lambda file check
+
+Step Functions: Bronze -> Silver -> Gold, with an SNS email on failure
+```
+
+## Tools
+Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store
+
+## Pipeline
+- **File check:** Lambda validates each uploaded file's name and header.
+- **Bronze:** loads raw data with source file and load time. Reruns skip files already loaded.
+- **Silver:** casts types, removes duplicates, quarantines invalid transactions and keeps customer address history (SCD Type 2).
+- **Personal data:** national ID is hashed with a salt, email is masked and date of birth is reduced to birth year.
+- **Gold:** four dimension tables and three fact tables, including reconciliation breaks and alerts.
+- **Orchestration:** Step Functions runs the three Glue jobs in order.
+
+## Results
+- 100,146 raw transactions: 98,466 valid, 840 quarantined, 840 duplicates removed
+- 1,605 reconciliation breaks
+- 254 alerts
+- Data checks for duplicate keys, nulls and unmatched accounts passed
+- A forced failure test sent the SNS email
+
+## Alert rules
+- **Large value:** completed transaction of £10,000 or more
+- **Structuring:** 3 or more completed transfers of £9,000 to £9,999.99 on one account in a day
+- **Rapid activity:** 5 or more transactions on one account in a 10-minute window
+- **Multi-country:** card transactions in 2 or more merchant countries within one clock hour
+
+## Repository
+- `lambda/` file check function
+- `glue/` Bronze, Silver and Gold notebooks
+- `orchestration/` Step Functions definition
