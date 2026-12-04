@@ -31,3 +31,26 @@ jobs:
           sed -i 's/<ACCOUNT_ID>/000000000000/g' *.tf
           terraform init -backend=false
           terraform validate
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+
+      - name: Deploy Lambda
+        run: |
+          cd lambda
+          zip function.zip lambda_function.py
+          aws lambda update-function-code --function-name aldgate-file-check --zip-file fileb://function.zip --query LastModified --output text
+          aws lambda wait function-updated --function-name aldgate-file-check
