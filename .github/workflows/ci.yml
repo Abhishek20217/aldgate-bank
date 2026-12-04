@@ -15,6 +15,11 @@ jobs:
       - name: Check Lambda code compiles
         run: python -m py_compile lambda/lambda_function.py
 
+      - name: Run Lambda unit tests
+        run: |
+          pip install boto3 pytest
+          pytest -q tests
+
       - name: Check pipeline JSON is valid
         run: python -m json.tool orchestration/pipeline.asl.json
 
