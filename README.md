@@ -52,6 +52,18 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ### Gold results
 ![Gold results](Screenshots/gold_results.png)
 
+### CI/CD runs
+![CI/CD runs](Screenshots/cicd_runs.png)
+
+### Successful checks and deploy
+![CI/CD deploy](Screenshots/cicd-deploy.png)
+
+### Failed test blocks the deploy
+![CI/CD blocked](Screenshots/cicd_blocked.png)
+
+### Terraform managed resources
+![Terraform resources](Screenshots/terraform_resources.png)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
