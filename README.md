@@ -57,3 +57,5 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 - `glue/` Bronze, Silver and Gold notebooks
 - `orchestration/` Step Functions definition
 - `terraform/` SNS topic, S3 bucket, Glue jobs and Step Functions, imported into Terraform (account ID removed)
+- - `tests/` unit tests for the Lambda file check
+- `.github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
