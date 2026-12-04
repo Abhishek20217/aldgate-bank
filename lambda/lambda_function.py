@@ -29,7 +29,7 @@ def check_file(bucket, key):
     if first_line != headers[match.group(1)]:
         return "invalid_header"
 
-    return "ok"
+    return "valid"
 
 
 def lambda_handler(event, context):
