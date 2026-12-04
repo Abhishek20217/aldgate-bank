@@ -1,0 +1,28 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check Lambda code compiles
+        run: python -m py_compile lambda/lambda_function.py
+
+      - name: Check pipeline JSON is valid
+        run: python -m json.tool orchestration/pipeline.asl.json
+
+      - uses: hashicorp/setup-terraform@v4
+
+      - name: Validate Terraform
+        working-directory: terraform
+        run: |
+          sed -i 's/<ACCOUNT_ID>/000000000000/g' *.tf
+          terraform init -backend=false
+          terraform validate
