@@ -59,3 +59,4 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 - `terraform/` SNS topic, S3 bucket, Glue jobs and Step Functions, imported into Terraform (account ID removed)
 - - `tests/` unit tests for the Lambda file check
 - `.github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
+- - `.github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
