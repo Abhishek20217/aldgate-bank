@@ -16,7 +16,7 @@ Step Functions: Bronze -> Silver -> Gold, with an SNS email on failure
 ```
 
 ## Tools
-Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store
+Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store, Apache Airflow 3.4.0 (Docker, run locally)
 
 ## Pipeline
 - **File check:** Lambda validates each uploaded file's name and header.
@@ -64,11 +64,15 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ### Terraform managed resources
 ![Terraform resources](Screenshots/terraform_resources.png)
 
+### Airflow DAG run
+![Airflow DAG run](Screenshots/airflow_success.png)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
 - `orchestration/` Step Functions definition
 - `terraform/` SNS topic, S3 bucket, Glue jobs and Step Functions, imported into Terraform (account ID removed)
-- - `tests/` unit tests for the Lambda file check
-- `.github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
-- - `.github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
+-  `tests/` unit tests for the Lambda file check
+- .github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
+-  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
+  - `orchestration/Airflow/` - Airflow DAG that runs the three Glue jobs
