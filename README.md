@@ -16,7 +16,7 @@ Step Functions: Bronze -> Silver -> Gold, with an SNS email on failure
 ```
 
 ## Tools
-Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store, Apache Airflow 3.4.0 (Docker, run locally)
+Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store, Apache Airflow 3.4.0 (Docker, run locally),Apache Kafka 4.4.0 and Spark Structured Streaming (Docker, run locally).
 
 ## Pipeline
 - **File check:** Lambda validates each uploaded file's name and header.
@@ -67,11 +67,18 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ### Airflow DAG run
 ![Airflow DAG run](Screenshots/Airflow_success.png)
 
+### Streaming alerts (1 November)
+![Streaming alerts](Screenshots/kafka_alerts.png)
+
+### Alert counts in the batch pipeline match
+![Batch counts](Screenshots/stream_vs_batch.png)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
 - `orchestration/` Step Functions definition
 - `terraform/` SNS topic, S3 bucket, Glue jobs and Step Functions, imported into Terraform (account ID removed)
+- - `streaming/` - Kafka producer and Spark streaming alerts
 -  `tests/` unit tests for the Lambda file check
 - .github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
 -  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
