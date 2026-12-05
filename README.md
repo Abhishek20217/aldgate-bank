@@ -65,7 +65,7 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ![Terraform resources](Screenshots/terraform_resources.png)
 
 ### Airflow DAG run
-![Airflow DAG run](Screenshots/airflow_success.png)
+![Airflow DAG run](Screenshots/Airflow_success.png)
 
 ## Repository
 - `lambda/` file check function
