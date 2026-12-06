@@ -85,6 +85,8 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ### Power BI: Data Quality
 ![Data Quality](Screenshots/Data%20Quality.png)
 
+Report file: [aldgate_bank.pbix](powerbi/aldgate_bank.pbix)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
@@ -96,3 +98,4 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 -  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
   - `orchestration/Airflow/` - Airflow DAG that runs the three Glue jobs
   - - Power BI (4-page report built from the exported Gold and quarantine tables)
+    - - Power BI (4-page report built from the exported Gold and quarantine tables)
