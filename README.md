@@ -73,6 +73,18 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 ### Alert counts in the batch pipeline match
 ![Batch counts](Screenshots/stream_vs_batch.png)
 
+### Power BI: Overview
+![Overview](Screenshots/overview%20page.png)
+
+### Power BI: Reconciliation
+![Reconciliation](Screenshots/Reconciliation.png)
+
+### Power BI: Alerts
+![Alerts](Screenshots/Alerts.png)
+
+### Power BI: Data Quality
+![Data Quality](Screenshots/Data%20Quality.png)
+
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
@@ -83,3 +95,4 @@ Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Am
 - .github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
 -  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
   - `orchestration/Airflow/` - Airflow DAG that runs the three Glue jobs
+  - - Power BI (4-page report built from the exported Gold and quarantine tables)
