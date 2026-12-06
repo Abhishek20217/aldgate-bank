@@ -90,11 +90,12 @@ Report file: [aldgate_bank.pbix](powerbi/aldgate_bank.pbix)
 ## Repository
 - `lambda/` file check function
 - `glue/` Bronze, Silver and Gold notebooks
-- `orchestration/` Step Functions definition
+- `orchestration/` Step Functions definition and Airflow DAG
+- `streaming/` Kafka producer and Spark streaming alerts
 - `terraform/` SNS topic, S3 bucket, Glue jobs and Step Functions, imported into Terraform (account ID removed)
-- - `streaming/` - Kafka producer and Spark streaming alerts
--  `tests/` unit tests for the Lambda file check
-- .github/workflows/` CI: Lambda tests, pipeline JSON check and Terraform validation
+- `tests/` unit tests for the Lambda file check
+- `.github/workflows/` CI/CD workflow
+- `powerbi/` Power BI report
 -  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
   - `orchestration/Airflow/` - Airflow DAG that runs the three Glue jobs
   - - Power BI (4-page report built from the exported Gold and quarantine tables)
