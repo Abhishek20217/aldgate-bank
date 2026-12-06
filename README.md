@@ -99,7 +99,3 @@ Report file: [aldgate_bank.pbix](powerbi/aldgate_bank.pbix)
 - `tests/` unit tests for the Lambda file check
 - `.github/workflows/` CI/CD workflow
 - `powerbi/` Power BI report
--  .github/workflows/` CI/CD: tests and validation on each change, then Lambda deployment from main using OIDC
-  - `orchestration/Airflow/` - Airflow DAG that runs the three Glue jobs
-  - - Power BI (4-page report built from the exported Gold and quarantine tables)
-    - - Power BI (4-page report built from the exported Gold and quarantine tables)
