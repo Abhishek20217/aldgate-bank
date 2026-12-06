@@ -14,9 +14,12 @@ CSV files -> S3 -> Bronze -> Silver -> Gold
 
 Step Functions: Bronze -> Silver -> Gold, with an SNS email on failure
 ```
-
 ## Tools
-Amazon S3, AWS Lambda, AWS Glue (PySpark), Apache Iceberg, Glue Data Catalog, Amazon Athena, AWS Step Functions, Amazon SNS, SSM Parameter Store, Apache Airflow 3.4.0 (Docker, run locally),Apache Kafka 4.4.0 and Spark Structured Streaming (Docker, run locally).
+- **AWS:** S3, Lambda, Glue (PySpark), Glue Data Catalog, Athena, Step Functions, SNS, SSM Parameter Store
+- **Table format:** Apache Iceberg
+- **DevOps:** Terraform, GitHub Actions
+- **Run locally in Docker:** Apache Airflow 3.4.0, Apache Kafka 4.4.0, Spark Structured Streaming
+- **Reporting:** Power BI
 
 ## Pipeline
 - **File check:** Lambda validates each uploaded file's name and header.
